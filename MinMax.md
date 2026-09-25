@@ -30,7 +30,7 @@ Sugar on the value side (same types): `value.IsInRange(range)` and `value.Clamp(
 - `*` / `/` — scale stored endpoints `A` and `B` (`int` division is integer division)
 - `MinMaxInt` `+`, `-`, `*` use `checked` arithmetic and throw on overflow
 
-Equality compares **normalized** bounds. Float/double uses `ManeConst.FloatTolerance` / `DoubleTolerance`, not `Epsilon`.
+Equality compares **normalized** bounds. Float/double uses `ManeConst.FloatTolerance` / `DoubleTolerance`.
 
 ```csharp
 Assert.IsTrue(new MinMaxInt(5, 1) == new MinMaxInt(1, 5));
@@ -41,4 +41,4 @@ Console.WriteLine(new MinMaxInt(1, 5)); // [1, 5]
 
 When you serialize these structs from ManeTools-Unity, a [property drawer](https://github.com/ManeFunction/ManeTools-Unity/wiki/Property-Drawers) draws linked min/max fields and swaps them if you invert the order. Decorators from that package can still sit on the same field.
 
-> **Screenshot:** `minmax-inspector.png` — `MinMaxFloat` on a MonoBehaviour, two endpoints in one row. Host at `https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/minmax-inspector.png`.
+![MinMaxFloat on a MonoBehaviour, two endpoints in one row.](Images/minmax-inspector.png)
