@@ -5,7 +5,7 @@ Technical information about installation, etc. can be found in the [README.md](h
 - [[ManeSingleton]] — thread-safe CRTP singleton
 - [[GlobalEventManager]] — in-process event bus keyed by event type
 - [[MinMax]] — unordered numeric intervals
-- [[Random]] — `IRandom`, dice, coin
+- [[Random]] — `IRandom`, `GlobalRandom`, dice, coin
 - [[AsyncTools]] — poll a condition, wrap callbacks as tasks
 - [[HistoryCache]] — ring buffer of the last N samples
 - [[Tools]] — `DateTimeTools`, `PathTools`, `EnumTools`
