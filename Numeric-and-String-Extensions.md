@@ -41,6 +41,9 @@ float f = "1.234,5".ParseFloatInvariant(); // last comma is decimal → 1234.5
 
 int apples = 21;
 string label = apples.GetCountedString("яблоко", "яблока", "яблок");
+string english = 2.GetCountedString("apple", "apples");
 ```
 
-`GetCountedString` is Slavic-style (`count % 100` / `% 10`): 1, 21 → `one`; 2–4, 22–24 → `many`; everything else (0, 5–20, 25, 11–19, …) → `more`. Null templates throw.
+`GetCountedString(one, many, more)` is Slavic-style (`count % 100` / `% 10`): 1, 21 → `one`; 2–4, 22–24 → `many`; everything else (0, 5–20, 25, 11–19, …) → `more`.
+
+`GetCountedString(one, many)` is English-style: counts greater than 1 use `many` (`2` → `apples`). `1`, `0`, and negative counts use `one`. Null templates throw.
