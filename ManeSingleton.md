@@ -29,10 +29,10 @@ int cap = GameConfig.Instance.MaxPlayers;
 A protected constructor registers `this`. Constructing a second object while another instance is already stored throws `InvalidOperationException`.
 
 ```csharp
-if (!AudioCatalog.IsReady())
-    AudioCatalog.SetInstance(new AudioCatalog(loadedTable));
+if (!GameConfig.IsReady())
+    GameConfig.SetInstance(new GameConfig(loadedTable));
 
-AudioCatalog.ClearInstance(); // next Instance access creates a new one (if a ctor exists)
+GameConfig.ClearInstance(); // next Instance access creates a new one (if a ctor exists)
 ```
 
 ## Caveats
