@@ -1,6 +1,6 @@
 # HistoryCache
 
-Fixed-length ring buffer of recent values. Not thread-safe.
+Fixed-length ring buffer of recent values. Overlapping `Append`, `Clear`, and `GetAverage` calls on one cache are serialized.
 
 ```csharp
 using Mane.DotNet;
@@ -21,6 +21,7 @@ fps.Clear();
 
 `HistoryCache<T>` is abstract. Concrete types:
 
+- `IntHistoryCache` — mean rounded to the nearest `int`; a midpoint rounds away from zero (`1` and `2` average to `2`, `-1` and `-2` average to `-2`)
 - `FloatHistoryCache`
 - `DoubleHistoryCache`
 
