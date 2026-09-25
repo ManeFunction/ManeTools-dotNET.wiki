@@ -1,6 +1,6 @@
 # GlobalEventManager
 
-In-process event bus keyed by the **concrete** event type. Raising `PlayerDied` does not call listeners registered for `BaseEvent` or `SenderEvent`.
+In-process event bus keyed by event type. Raising an event also calls listeners of each base type. Matching listeners run in the order they were subscribed. A base instance does not call listeners of a more derived type.
 
 `GlobalEventManager` is itself a [[ManeSingleton]]. Access it through `GlobalEventManager.Instance`.
 
@@ -46,11 +46,6 @@ void Kill(Player player)
 
 - `AddListener<T>(EventDelegate<T>)` — subscribe. The same delegate is not added twice. Null throws.
 - `RemoveListener<T>(EventDelegate<T>)` — unsubscribe. Null is a no-op.
-- `RaiseEvent<T>(T e)` — invoke listeners for exact type `T`. Null event throws.
+- `RaiseEvent<T>(T e)` — invoke listeners of the runtime type of `e` and of each base type, in subscription order. Null event throws.
 
-The listener list is locked while it is copied; callbacks run **outside** the lock, so a listener may subscribe/unsubscribe without deadlocking. Listeners can still race with each other.
-
-## Caveats
-
-- Exact-type dispatch only. No inheritance matching, no interfaces as event keys unless you raise that exact type.
-- Not a networked bus. Same process only.
+The listener lists are locked while they are copied; callbacks run **outside** the lock, so a listener may subscribe/unsubscribe without deadlocking. Listeners can still race with each other.
