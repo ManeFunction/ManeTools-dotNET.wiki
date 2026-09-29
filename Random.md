@@ -1,5 +1,3 @@
-# Random
-
 Seeded random source plus dice and coin helpers. All helpers take an `IRandom` so you can swap implementations (domain `ManeRandom`, the shared `GlobalRandom`, Unity-backed `UnityRandom` from ManeTools-Unity, or a fake in tests).
 
 ```csharp

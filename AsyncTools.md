@@ -1,5 +1,3 @@
-# AsyncTools
-
 Helpers for polling, wrapping callback APIs as `Task`, and observing completion.
 
 ```csharp

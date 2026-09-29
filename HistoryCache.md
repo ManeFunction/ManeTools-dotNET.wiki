@@ -1,5 +1,3 @@
-# HistoryCache
-
 Fixed-length ring buffer of recent values. Overlapping `Append`, `Clear`, and `GetAverage` calls on one cache are serialized.
 
 ```csharp

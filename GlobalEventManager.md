@@ -1,5 +1,3 @@
-# GlobalEventManager
-
 In-process event bus keyed by event type. Raising an event also calls listeners of each base type. Matching listeners run in the order they were subscribed. A base instance does not call listeners of a more derived type.
 
 `GlobalEventManager` is itself a [[ManeSingleton]]. Access it through `GlobalEventManager.Instance`.

@@ -1,5 +1,3 @@
-# Tools
-
 Small static helpers: dates, path strings, enums.
 
 ## DateTimeTools

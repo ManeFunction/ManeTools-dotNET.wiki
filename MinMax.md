@@ -1,5 +1,3 @@
-# MinMax
-
 Inclusive numeric intervals. Endpoints `A` and `B` are unordered: `(5, 1)` is the same interval as `(1, 5)`. `Min` / `Max` always return the numeric bounds.
 
 Three structs: `MinMaxInt`, `MinMaxFloat`, `MinMaxDouble`. All are `[Serializable]` and `IEquatable<>`.

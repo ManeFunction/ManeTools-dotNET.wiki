@@ -1,5 +1,3 @@
-# ManeSingleton
-
 `ManeSingleton<T>` is a thread-safe singleton base. `T` must inherit `ManeSingleton<T>`.
 
 The first access to `Instance` creates `T` through its parameterless constructor (public or non-public). Call `SetInstance` first if there is no parameterless constructor.

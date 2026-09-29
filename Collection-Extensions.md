@@ -1,5 +1,3 @@
-# Collection Extensions
-
 Side-effect iteration, shuffle, sampling, and fill helpers. Namespace `Mane.DotNet`.
 
 ## ForEach

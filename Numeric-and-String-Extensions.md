@@ -1,5 +1,3 @@
-# Numeric and String Extensions
-
 Clamp, remap, saturating `int` math, clock strings, and culture-invariant parsing.
 
 ## Numeric
