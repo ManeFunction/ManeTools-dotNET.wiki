@@ -53,4 +53,6 @@ Pass a null `IRandom` into dice/coin helpers and they throw `ArgumentNullExcepti
 
 `RandomCoin.Flip(random)` is `Roll(2) == 1`.
 
-Unity-side sampling (`RandomPoint`, `RandomColor`, `RandomDirection`) is documented in the [Unity wiki](https://github.com/ManeFunction/ManeTools-Unity/wiki/Random-and-History).
+---
+
+Unity-side sampling (`RandomPoint`, `RandomColor`, `RandomDirection`) is documented in the [Unity wiki](https://github.com/ManeFunction/ManeTools-Unity/wiki/Random).

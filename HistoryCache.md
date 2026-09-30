@@ -23,6 +23,6 @@ fps.Clear();
 - `FloatHistoryCache`
 - `DoubleHistoryCache`
 
-Unity adds `Vector2HistoryCache` and `Vector3HistoryCache` (see [Random and History](https://github.com/ManeFunction/ManeTools-Unity/wiki/Random-and-History)).
+> [ManeTools-Unity](https://github.com/ManeFunction/ManeTools-Unity) adds `Vector2HistoryCache` and `Vector3HistoryCache` (see [HistoryCache](https://github.com/ManeFunction/ManeTools-Unity/wiki/HistoryCache)).
 
 Constructor `length` must be greater than 0. Before the buffer fills, only the prefix of written values is valid; after it fills, the average uses every slot (order does not matter for a mean).
