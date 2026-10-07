@@ -23,9 +23,12 @@ Null list or null action throws. `ForEachCancellable` stops when `breakFunc` ret
 ```csharp
 List<Item> loot = table.GetRandomList(3, rng);
 Item one = bag.RandomOrDefault(rng); // empty → default
+Item alive = bag.RandomOrDefault(item => item.IsAlive, rng); // no match → default
 ```
 
-`RandomOrDefault` uses a list indexer when it can; otherwise reservoir sampling (single pass).
+`RandomOrDefault(random)` uses a list indexer when it can; otherwise reservoir sampling (single pass).
+
+`RandomOrDefault(predicate, random)` picks a uniform match, or default when nothing matches. The predicate runs once per element. Arrays and `List<T>` are scanned directly; other lists use the indexer. Other sequences use one-pass reservoir sampling of the matches.
 
 `List<T>.RandomOrDefaultWithIdx(out int selectedIdx, random)` also returns the index (`-1` when empty).
 
