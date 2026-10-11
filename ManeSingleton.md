@@ -24,7 +24,7 @@ int cap = GameConfig.Instance.MaxPlayers;
 | `SetInstance(T)` | Injects an instance. Null throws. Replaces whatever was stored. |
 | `ClearInstance()` | Drops the stored reference. Does not dispose anything. |
 
-A protected constructor registers `this`. Constructing a second object while another instance is already stored throws `InvalidOperationException`.
+Constructing an object does not register it. `Instance` stores the object only after its constructor has finished, so other threads never see a half-built instance. If the constructor throws, its exception reaches the caller and nothing is stored.
 
 ```csharp
 if (!GameConfig.IsReady())

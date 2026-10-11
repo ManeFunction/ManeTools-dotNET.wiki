@@ -41,4 +41,4 @@ if ("2".TryParseToIntEnum(out DamageType named, DamageType.None))
 - `GetValues<T>()` — all enum values.
 - `IsObsolete()` — `[Obsolete]` on the **named** field. Combined flags with no matching field name → false. Null throws.
 - `ToIntEnum<T>(string)` — `int.Parse` then convert. Unnamed values are OK. Bad input throws.
-- `TryParseToIntEnum<T>` — succeeds only for a **defined** member (`Enum.IsDefined`). Otherwise returns `defaultValue`.
+- `TryParseToIntEnum<T>` — succeeds only for a **defined** member (`Enum.IsDefined`), for any underlying type (`byte`, `long`, …). Values that only fit after wrapping (for example `257` for a `byte` enum) fail. Otherwise returns `defaultValue`.
