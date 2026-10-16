@@ -16,7 +16,10 @@ float t = rng.Range01();            // [0, 1)
 | `Seed` | Stored seed |
 | `Next(min, max)` | `[min, max)` — same as `System.Random.Next` |
 | `Range01()` | `[0, 1)` float |
+| `Range01Inc()` | `[0, 1]` float, 1 included (like Unity's `Random.value`) |
 | `Range01Double()` | `[0, 1)` double |
+
+Use `Range01()` to scale into an index (`(int)(rng.Range01() * count)` never reaches `count`), and `Range01Inc()` when both ends are valid results, like a lerp factor or a probability that should be able to hit 100%.
 
 ## GlobalRandom
 
@@ -35,7 +38,7 @@ Pass `GlobalRandom.Instance` anywhere an `IRandom` is required, including Unity 
 
 ## ManeRandom
 
-Wraps `System.Random`. Overlapping `Next` / `Range01` / `Range01Double` calls on one instance are serialized. Reading `Seed` does not take the lock.
+Wraps `System.Random`. Overlapping `Next` / `Range01` / `Range01Inc` / `Range01Double` calls on one instance are serialized. Reading `Seed` does not take the lock.
 
 > [!NOTE]
 > `System.Random` does not allow overlapping calls on one instance. Two threads drawing at the same time can interleave its internal update: duplicate numbers, a sequence that no longer matches the seed, or a generator that sticks on `0`. A later call on the same object after the previous one has returned is fine.
