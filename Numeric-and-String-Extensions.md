@@ -42,6 +42,6 @@ string label = apples.GetCountedString("яблоко", "яблока", "ябло
 string english = 2.GetCountedString("apple", "apples");
 ```
 
-`GetCountedString(one, many, more)` is Slavic-style (`count % 100` / `% 10`): 1, 21 → `one`; 2–4, 22–24 → `many`; everything else (0, 5–20, 25, 11–19, …) → `more`.
+`GetCountedString(one, many, more)` is Slavic-style (`count % 100` / `% 10`): 1, 21 → `one`; 2–4, 22–24 → `many`; everything else (0, 5–20, 25, 11–19, …) → `more`. The sign is ignored, so -21 → `one`.
 
 `GetCountedString(one, many)` is English-style: counts greater than 1 use `many` (`2` → `apples`). `1`, `0`, and negative counts use `one`. Null templates throw.
