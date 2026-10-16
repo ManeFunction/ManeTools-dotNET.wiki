@@ -35,12 +35,15 @@ Invariant number parsers trim whitespace and apostrophes. The last `.` or `,` is
 ```csharp
 int n = "1.000".ParseIntInvariant();       // 1 — zero fractional part is allowed
 float f = "1.234,5".ParseFloatInvariant(); // last comma is decimal → 1234.5
-"hello".ToUpperFirst();                    // Hello
+"hello".ToFirstUpperInvariant();           // Hello, on every machine
+"istanbul".ToFirstUpper(new CultureInfo("tr-TR")); // İstanbul
 
 int apples = 21;
 string label = apples.GetCountedString("яблоко", "яблока", "яблок");
 string english = 2.GetCountedString("apple", "apples");
 ```
+
+`ToFirstUpper` and `ToFirstUpperInvariant` uppercase the first character, like `ToUpper` and `ToUpperInvariant` for the whole string. `ToFirstUpper` uses the culture you pass, or the current culture. In a Unity player that is the player's OS locale, not your game's language, so on a Turkish system `"item".ToFirstUpper()` gives `"İtem"` even in an English UI. Use `ToFirstUpperInvariant` for keys, generated names, and any text that must come out the same on every machine. Null and whitespace-only strings are returned unchanged.
 
 `GetCountedString(one, many, more)` is Slavic-style (`count % 100` / `% 10`): 1, 21 → `one`; 2–4, 22–24 → `many`; everything else (0, 5–20, 25, 11–19, …) → `more`. The sign is ignored, so -21 → `one`.
 
