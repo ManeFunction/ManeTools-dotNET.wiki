@@ -29,7 +29,7 @@ Task<string> named = AsyncTools.CreateTask<string>(done =>
     legacyLoader.Start(result => done(result)));
 ```
 
-`CreateTask` starts the callback-based operation and completes when the callback is invoked. A synchronous throw from `targetMethod` faults the task. Token cancel reports as `OperationCanceledException`.
+`CreateTask` starts the callback-based operation and completes when the callback is invoked. A synchronous throw from `targetMethod` faults the task. Token cancel reports as `OperationCanceledException`. With a token that is already cancelled, `targetMethod` is not called at all and the task is returned cancelled.
 
 ## OnComplete
 
@@ -50,3 +50,5 @@ typedTask.OnComplete((result, ex) =>
 ```
 
 Success: void overload gets `callback(null)`; `Task<T>` gets `(result, null)`. Faulted: `(ex)` / `(default, ex)`.
+
+An exception thrown by the callback itself is raised like one from an `async void` method: on the synchronization context it ran on (on Unity's main thread it shows in the Console), otherwise on the thread pool, where a plain .NET app treats it as unhandled.
