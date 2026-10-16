@@ -28,7 +28,9 @@ Sugar on the value side (same types): `value.IsInRange(range)` and `value.Clamp(
 - `*` / `/` — scale stored endpoints `A` and `B` (`int` division is integer division)
 - `MinMaxInt` `+`, `-`, `*` use `checked` arithmetic and throw on overflow
 
-Equality compares **normalized** bounds. Float/double uses `ManeConst.FloatTolerance` / `DoubleTolerance`.
+Equality compares **normalized** bounds, so `(5, 1)` equals `(1, 5)`.
+
+For `MinMaxFloat` and `MinMaxDouble`, `==` and `!=` compare within `ManeConst.FloatTolerance` / `DoubleTolerance`, while `Equals` and `GetHashCode` are exact, the same split as Unity's `Vector3`. Dictionaries and sets use `Equals`, so they work as keys: two intervals that are only within the tolerance of each other are different keys.
 
 ```csharp
 Assert.IsTrue(new MinMaxInt(5, 1) == new MinMaxInt(1, 5));
