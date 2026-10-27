@@ -30,7 +30,7 @@ TimeSpan.Zero.ToHHMM();            // 00:00
 
 ## Strings
 
-Invariant number parsers trim whitespace and apostrophes. The last `.` or `,` is the decimal separator; extra marks of the same kind are thousands separators. Null/empty/invalid → `defaultValue` (no throw). Integers also accept a whole number with a zero fractional part (`1.000`).
+Invariant number parsers remove whitespace and apostrophes anywhere in the string, so `1 234` and `1'234` both work. When both `.` and `,` appear, the last mark is the decimal separator and every other mark is a thousands separator (`1,234.5`, `1.234,5`). When only one kind appears, it is the decimal separator if it occurs once and a thousands separator if it repeats (`1.234.567`). Null/empty/invalid → `defaultValue` (no throw). Integers also accept a whole number with a zero fractional part, so `1.000` is 1, not 1000; out-of-range values and non-zero fractions return `defaultValue`.
 
 ```csharp
 int n = "1.000".ParseIntInvariant();       // 1 — zero fractional part is allowed
