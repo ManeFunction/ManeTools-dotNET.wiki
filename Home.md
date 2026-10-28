@@ -13,3 +13,5 @@ Technical information about installation, etc. can be found in the [README.md](h
 - [[Numeric and String Extensions]] — clamp, remap, clock strings, invariant parsers
 
 Package id: `com.manefunction.tools-dotnet`.
+
+![](Images/dependencies.png)
